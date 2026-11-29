@@ -56,3 +56,15 @@
 }
 
 @media(orientation:landscape) and (min-width:900px){#islandJournal[data-view=collection] .catalog{display:flex;flex-direction:row;align-items:center;gap:48px;overflow-x:auto;overflow-y:hidden;padding:76px 5vw 24px;touch-action:pan-x;scrollbar-width:thin;scrollbar-color:#777 #000}#islandJournal[data-view=collection] .catalog-chapter{flex:0 0 190px;width:190px;margin:0;font-size:18px;align-self:center}#islandJournal[data-view=collection] figure{flex:0 0 auto;width:min(68dvh,65vw);margin:0;align-self:center}#islandJournal[data-view=collection] figure img{width:100%;height:auto;aspect-ratio:1;object-fit:contain}#islandJournal[data-view=collection] figcaption{font-size:17px;padding-top:10px}#islandJournal[data-view=collection] figcaption p{font-size:14px;line-height:1.45;margin-top:7px}#islandJournal[data-view=collection] .specimen-line span:last-child{font-size:14px}#islandJournal[data-view=collection] header{z-index:5}}
+
+
+/* Separate overview and chapter artwork. */
+#islandJournal[data-view=map] footer{display:none!important}
+#islandJournal[data-view=chapter] .catalog,#islandJournal[data-view=chapter] .marker,#islandJournal[data-view=chapter] .island-name{display:none!important}
+#islandJournal[data-view=chapter] .stage{width:100%;height:100%;aspect-ratio:auto;transform:none!important}
+#islandJournal[data-view=chapter] picture img{object-fit:cover}
+#islandJournal[data-view=chapter] .viewport{touch-action:auto}
+#islandJournal[data-view=chapter] header{background:transparent}
+#islandJournal[data-view=chapter] footer{display:flex;flex-direction:column;align-items:center;gap:10px;left:50%;right:auto;transform:translateX(-50%);width:min(88%,720px);bottom:calc(4% + env(safe-area-inset-bottom,0px));box-sizing:border-box;color:#634b38}
+@media(orientation:portrait){#islandJournal[data-view=chapter] picture img{object-fit:contain}#islandJournal[data-view=chapter] footer{background:#f5e5ccdd;padding:8px 10px}}
+@media(orientation:landscape){#islandJournal[data-view=chapter] footer{color:#fff;background:rgba(26,22,32,.63);padding:14px 20px}#islandJournal[data-view=chapter] .map-chapter-title{border-color:#fff}#islandJournal[data-view=chapter] header button{background:#f9ebd6e8}}
