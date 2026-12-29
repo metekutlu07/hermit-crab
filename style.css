@@ -548,15 +548,31 @@ html,body,#app,button{user-select:none;-webkit-user-select:none;-webkit-touch-ca
 
 @media(orientation:portrait){html[lang=fr] #home .home-art.clean-home .home-title{top:9.5%!important}}
 
-/* Wide awakening paintings retain their original 1672:941 proportions. */
-#overlay.story-intro[data-story=wake][data-wake-layout=landscape] .dialog{
- width:min(100%, 177.683316dvh);
- height:min(100%, 56.279904vw);
-}
-#overlay.story-intro[data-story=wake][data-wake-layout=landscape] .story-painting img{object-fit:contain}
+/* The awakening art covers the viewport in either orientation, without stretching. */
+#overlay.story-intro[data-story=wake] .dialog{width:100%;height:100%}
+#overlay.story-intro:not([data-story=loading]) .story-painting img{object-fit:cover;object-position:center}
 
-/* The wide painting has no empty portrait-style central caption area. */
-#overlay.story-intro[data-story=wake][data-wake-layout=landscape] .story-caption{top:auto;bottom:3%;left:4%;right:22%;padding:8px 14px;background:rgba(255,240,216,.88);color:#784447;text-align:left}
-#overlay.story-intro[data-story=wake][data-wake-layout=landscape] .story-caption p{font-size:clamp(13px,1.3vw,18px);line-height:1.35}
-#overlay.story-intro[data-story=wake][data-wake-layout=landscape] #dialogButtons{top:auto;bottom:3%;left:auto;right:4%;width:auto}
-#overlay.story-intro[data-story=wake][data-wake-layout=landscape] #dialogButtons button{background:rgba(255,240,216,.88);color:#784447;border-color:#784447}
+/* Desktop narration and Next share a single, naturally sized lavender row. */
+@media(orientation:landscape){
+ #overlay.story-intro[data-story=wake] .dialog{
+  --wake-lavender:#806087;--wake-paper:rgba(255,240,216,.92);
+  display:grid;grid-template-columns:minmax(0,1fr) clamp(100px,10vw,144px);
+  align-content:end;align-items:stretch;gap:clamp(8px,1vw,16px);
+  padding:0 max(4vw,calc((100vw - 1080px)/2)) max(20px,4dvh,env(safe-area-inset-bottom));
+ }
+ #overlay.story-intro[data-story=wake] #dialogBody{display:contents}
+ #overlay.story-intro[data-story=wake] .story-caption{
+  position:relative;inset:auto;width:auto;min-height:48px;
+  display:flex;align-items:center;padding:10px 16px;text-align:left;
+  background:var(--wake-paper);color:var(--wake-lavender);
+  border:1px solid var(--wake-lavender);
+ }
+ #overlay.story-intro[data-story=wake] .story-caption p{font-size:clamp(13px,1.25vw,18px);line-height:1.4}
+ #overlay.story-intro[data-story=wake] #dialogButtons{position:relative;inset:auto;width:auto;align-items:stretch}
+ #overlay.story-intro[data-story=wake] #dialogButtons button{
+  width:100%;padding:10px 12px;background:var(--wake-paper);
+  color:var(--wake-lavender);border-color:var(--wake-lavender);
+ }
+ /* The bird remains a portrait plate during its crossfade and following scene. */
+ #overlay.story-intro[data-story=wake] .story-painting .story-crossfade{object-fit:contain;background:#000}
+}
