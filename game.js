@@ -392,7 +392,10 @@ const next=CHAPTERS[state.chapter+1];showDialog(`${C.name} · Complete`,`<p>You 
 const birdArt=img('golden-shores-bird.png');
 let birdEvent=null,birdDone=new Set();
 let goldenIntroBusy=false;
-const introNames=[null,'wake01.jpeg','wake02.jpeg','wake03.jpeg','wake04.jpeg','intro-bird.jpeg'];
+function goldenIntroNames(landscape){
+ const suffix=landscape?'-landscape':'';
+ return [null,...[1,2,3,4].map(i=>`wake0${i}${suffix}.jpeg`),'intro-bird.jpeg'];
+}
 const introShellNames=specimenFiles.map(f=>f.replace('.png','-painted.png'));
 const introCache=new Map();
 function loadIntroArt(name){
@@ -414,6 +417,10 @@ function showGoldenIntro(onStart){
  const zh=gameLanguage==='zh', overlay=$('overlay'),body=$('dialogBody'),buttons=$('dialogButtons'),heading=$('dialogTitle');
  overlay.classList.remove('chapter-intro','chapter-complete','about-page');overlay.querySelector('.completion-kicker')?.remove();
  overlay.classList.add('story-intro','visible');overlay.setAttribute('aria-hidden','false');
+ // Select artwork using the same viewport orientation as the homepage.
+ const landscape=matchMedia('(orientation: landscape)').matches;
+ const introNames=goldenIntroNames(landscape);
+ overlay.dataset.wakeLayout=landscape?'landscape':'portrait';
  const images=[];
  const jobs=introNames.map((name,i)=>name?loadIntroArt(name).then(im=>{images[i]=im;return im}):Promise.resolve(null));
  jobs.forEach(job=>job.catch(()=>{}));
@@ -443,7 +450,7 @@ function showGoldenIntro(onStart){
   }finally{
    goldenIntroBusy=false;overlay.classList.remove('story-intro','story-game-reveal');
    overlay.querySelector('.dialog').classList.remove('story-fade-out','story-ui-hidden');
-   delete overlay.dataset.story;closeDialog();
+   delete overlay.dataset.story;delete overlay.dataset.wakeLayout;closeDialog();
   }
  }
  const fadeMs=reduced?0:650;
