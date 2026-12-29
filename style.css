@@ -554,3 +554,9 @@ html,body,#app,button{user-select:none;-webkit-user-select:none;-webkit-touch-ca
  height:min(100%, 56.279904vw);
 }
 #overlay.story-intro[data-story=wake][data-wake-layout=landscape] .story-painting img{object-fit:contain}
+
+/* The wide painting has no empty portrait-style central caption area. */
+#overlay.story-intro[data-story=wake][data-wake-layout=landscape] .story-caption{top:auto;bottom:3%;left:4%;right:22%;padding:8px 14px;background:rgba(255,240,216,.88);color:#784447;text-align:left}
+#overlay.story-intro[data-story=wake][data-wake-layout=landscape] .story-caption p{font-size:clamp(13px,1.3vw,18px);line-height:1.35}
+#overlay.story-intro[data-story=wake][data-wake-layout=landscape] #dialogButtons{top:auto;bottom:3%;left:auto;right:4%;width:auto}
+#overlay.story-intro[data-story=wake][data-wake-layout=landscape] #dialogButtons button{background:rgba(255,240,216,.88);color:#784447;border-color:#784447}
