@@ -548,31 +548,29 @@ html,body,#app,button{user-select:none;-webkit-user-select:none;-webkit-touch-ca
 
 @media(orientation:portrait){html[lang=fr] #home .home-art.clean-home .home-title{top:9.5%!important}}
 
-/* The awakening art covers the viewport in either orientation, without stretching. */
-#overlay.story-intro[data-story=wake] .dialog{width:100%;height:100%}
+/* Both illustrated intro scenes cover the viewport without stretching. */
+#overlay.story-intro:is([data-story=wake],[data-story=bird]) .dialog{width:100%;height:100%}
 #overlay.story-intro:not([data-story=loading]) .story-painting img{object-fit:cover;object-position:center}
 
-/* Desktop narration and Next share a single, naturally sized lavender row. */
+/* Desktop narration and action share a transparent, lavender-outlined row. */
 @media(orientation:landscape){
- #overlay.story-intro[data-story=wake] .dialog{
-  --wake-lavender:#806087;--wake-paper:rgba(255,240,216,.92);
+ #overlay.story-intro:is([data-story=wake],[data-story=bird]) .dialog{
+  --wake-lavender:#806087;
   display:grid;grid-template-columns:minmax(0,1fr) clamp(100px,10vw,144px);
   align-content:end;align-items:stretch;gap:clamp(8px,1vw,16px);
   padding:0 max(4vw,calc((100vw - 1080px)/2)) max(20px,4dvh,env(safe-area-inset-bottom));
  }
- #overlay.story-intro[data-story=wake] #dialogBody{display:contents}
- #overlay.story-intro[data-story=wake] .story-caption{
+ #overlay.story-intro:is([data-story=wake],[data-story=bird]) #dialogBody{display:contents}
+ #overlay.story-intro:is([data-story=wake],[data-story=bird]) .story-caption{
   position:relative;inset:auto;width:auto;min-height:48px;
   display:flex;align-items:center;padding:10px 16px;text-align:left;
-  background:var(--wake-paper);color:var(--wake-lavender);
+  background:transparent;color:var(--wake-lavender);
   border:1px solid var(--wake-lavender);
  }
- #overlay.story-intro[data-story=wake] .story-caption p{font-size:clamp(13px,1.25vw,18px);line-height:1.4}
- #overlay.story-intro[data-story=wake] #dialogButtons{position:relative;inset:auto;width:auto;align-items:stretch}
- #overlay.story-intro[data-story=wake] #dialogButtons button{
-  width:100%;padding:10px 12px;background:var(--wake-paper);
+ #overlay.story-intro:is([data-story=wake],[data-story=bird]) .story-caption p{font-size:clamp(13px,1.25vw,18px);line-height:1.4}
+ #overlay.story-intro:is([data-story=wake],[data-story=bird]) #dialogButtons{position:relative;inset:auto;width:auto;align-items:stretch}
+ #overlay.story-intro:is([data-story=wake],[data-story=bird]) #dialogButtons button{
+  width:100%;padding:10px 12px;background:transparent;
   color:var(--wake-lavender);border-color:var(--wake-lavender);
  }
- /* The bird remains a portrait plate during its crossfade and following scene. */
- #overlay.story-intro[data-story=wake] .story-painting .story-crossfade{object-fit:contain;background:#000}
 }

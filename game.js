@@ -394,7 +394,7 @@ let birdEvent=null,birdDone=new Set();
 let goldenIntroBusy=false;
 function goldenIntroNames(landscape){
  const suffix=landscape?'-landscape':'';
- return [null,...[1,2,3,4].map(i=>`wake0${i}${suffix}.jpeg`),'intro-bird.jpeg'];
+ return [null,...[1,2,3,4].map(i=>`wake0${i}${suffix}.jpeg`),`intro-bird${suffix}.jpeg`];
 }
 const introShellNames=specimenFiles.map(f=>f.replace('.png','-painted.png'));
 const introCache=new Map();
