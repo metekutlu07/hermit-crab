@@ -547,3 +547,10 @@ html,body,#app,button{user-select:none;-webkit-user-select:none;-webkit-touch-ca
 @media(orientation:portrait){html[lang=fr] #home .home-art.clean-home .home-title{line-height:1.5!important}html[lang=fr] #home .home-art.clean-home .home-title span{display:block!important;margin:0!important}html[lang=fr] #overlay.story-intro[data-story=wake] #dialogButtons{top:82%}html[lang=fr] #overlay.story-intro:not([data-story=loading]):not([data-story=bird]) #dialogButtons{top:82%}html[lang^=zh] #overlay.story-intro[data-story=bird] .story-caption{white-space:pre-line;width:90%;max-width:90%;left:5%;right:5%;transform:none}}
 
 @media(orientation:portrait){html[lang=fr] #home .home-art.clean-home .home-title{top:9.5%!important}}
+
+/* Wide awakening paintings retain their original 1672:941 proportions. */
+#overlay.story-intro[data-story=wake][data-wake-layout=landscape] .dialog{
+ width:min(100%, 177.683316dvh);
+ height:min(100%, 56.279904vw);
+}
+#overlay.story-intro[data-story=wake][data-wake-layout=landscape] .story-painting img{object-fit:contain}
